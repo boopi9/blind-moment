@@ -801,10 +801,12 @@
 
     function toggleLike(btn, baseCount) {
       const countEl = btn.querySelector('.like-count');
+      if (!countEl) return;
+      const base = Number(String(baseCount).replace(/,/g, '')) || 0;
       const isLiked = btn.classList.toggle('liked');
-      const nextCount = isLiked ? baseCount + 1 : baseCount;
-      countEl.textContent = nextCount.toLocaleString();
-    }
+      const nextCount = isLiked ? base + 1 : base;
+      countEl.textContent = nextCount.toLocaleString('en-US');
+}
 
     function toggleComments(id) {
       const box = document.getElementById(id);
