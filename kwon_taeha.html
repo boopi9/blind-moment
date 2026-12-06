@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>권태하 (@kwon_taeha) • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #0b0b0d;
+      color: #f4f4f6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121216;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2c35;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #444452;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 스토리 그라데이션 링 */
+    .story-ring-taeha {
+      background: linear-gradient(135deg, #8b5cf6 0%, #4c1d95 50%, #27272a 100%);
+    }
+    .story-ring-warm {
+      background: linear-gradient(135deg, #d97706 0%, #78350f 55%, #27272a 100%);
+    }
+
+    /* 게시물 호버 오버레이 */
+    .post-card:hover .post-overlay {
+      opacity: 1;
+    }
+    .post-card:hover .post-image {
+      transform: scale(1.03);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0b0d] text-[#f4f4f6]">
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="sticky top-0 z-30 bg-[#0b0b0d]/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg font-bold tracking-tight text-zinc-100">Instagram</span>
+        <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/40">
+          OFFICIAL ARCHIVE
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm text-zinc-400">
+        <span class="text-xs text-zinc-500">BLIND MOMENT · VIP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-8 pb-20">
+
+    <!-- 프로필 헤더 섹션 -->
+    <section class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-12 pb-8">
+      <!-- 프로필 아바타 (profile1.png + 폴백 SVG) -->
+      <div class="relative mx-auto sm:mx-0 shrink-0">
+        <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-[3px] story-ring-taeha shadow-lg shadow-purple-950/30">
+          <div class="w-full h-full rounded-full bg-zinc-900 overflow-hidden border-2 border-[#0b0b0d]">
+            <img
+              id="profile-avatar"
+              src="profile1.png"
+              alt="권태하 프로필"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2318181b%22/><circle cx=%22200%22 cy=%22155%22 r=%2258%22 fill=%22%2327272a%22/><path d=%22M105 340 C115 265, 285 265, 295 340%22 fill=%22%2327272a%22/><text x=%2250%25%22 y=%2288%25%22 fill=%22%2371717a%22 font-family=%22sans-serif%22 font-size=%2215%22 text-anchor=%22middle%22>profile1.png</text></svg>';"
+              class="w-full h-full object-cover object-center grayscale contrast-125"
+            />
+          </div>
+        </div>
+        <span title="심야 이동 중" class="absolute bottom-1.5 right-1.5 w-4 h-4 rounded-full bg-purple-500 border-2 border-[#0b0b0d]"></span>
+      </div>
+
+      <!-- 프로필 정보 & 원래 소개란 바이오 -->
+      <div class="flex-1 w-full">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 mb-4">
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-100 flex items-center gap-1.5">
+            kwon_taeha
+            <!-- 공식 인증 배지 -->
+            <svg class="w-4 h-4 text-sky-400 fill-current" viewBox="0 0 24 24" aria-label="공식 인증 계정">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z"/>
+            </svg>
+          </h1>
+
+          <div class="flex items-center gap-2">
+            <button id="follow-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-zinc-300 transition cursor-pointer">
+              팔로우
+            </button>
+            <button id="message-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/90 text-zinc-200 hover:bg-zinc-700 border border-zinc-700/60 transition cursor-pointer">
+              메시지
+            </button>
+            <button id="copy-link-btn" type="button" title="프로필 링크 복사" class="p-2 rounded-lg bg-zinc-800/90 text-zinc-300 hover:bg-zinc-700 border border-zinc-700/60 transition cursor-pointer">
+              <i class="fa-solid fa-link text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 통계 수치 -->
+        <div class="flex items-center justify-center sm:justify-start gap-8 mb-4 text-sm">
+          <div><span class="font-semibold text-zinc-100" id="post-count">6</span> <span class="text-zinc-400">게시물</span></div>
+          <div><span class="font-semibold text-zinc-100" id="follower-count">412.8만</span> <span class="text-zinc-400">팔로워</span></div>
+          <div><span class="font-semibold text-zinc-100">14</span> <span class="text-zinc-400">팔로잉</span></div>
+        </div>
+
+        <!-- 원래 소개란 바이오 -->
+        <div class="text-center sm:text-left space-y-1 text-sm leading-relaxed">
+          <p class="font-semibold text-zinc-100">권태하</p>
+          <p class="text-xs text-zinc-400">배우 · Actor</p>
+          <p class="text-zinc-200">공식 계정 | 작품 및 비즈니스 문의는 소속사를 통해 주시기 바랍니다.</p>
+          <p class="text-zinc-300">🧸 이안이네</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 스토리 하이라이트 4개 (FILM, IAN, NIGHT, AWARDS) -->
+    <section class="pb-7 border-b border-zinc-800/80">
+      <div id="highlights-row" class="flex items-start justify-start gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-1">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 탭 헤더 -->
+    <nav class="flex items-center justify-center border-b border-zinc-800/80 mb-6" aria-label="프로필 탭">
+      <div class="flex items-center gap-2 py-3.5 text-xs font-semibold tracking-wider uppercase text-zinc-100 border-t-2 border-zinc-100 -mt-[1px]">
+        <i class="fa-solid fa-table-cells text-xs"></i>
+        <span>게시물</span>
+      </div>
+    </nav>
+
+    <!-- 3열 그리드 게시물 6개 -->
+    <section>
+      <div id="posts-grid" class="grid grid-cols-3 gap-1.5 sm:gap-4">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 게시물 상세 모달 -->
+  <div
+    id="post-modal"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-4xl bg-[#111114] border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh] modal-animate">
+      <button
+        id="close-post-modal"
+        type="button"
+        class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-200 flex items-center justify-center border border-zinc-700 transition cursor-pointer"
+        aria-label="닫기"
+      >
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- 왼쪽 이미지 -->
+      <div id="modal-image-wrap" class="bg-black flex items-center justify-center min-h-[260px] sm:min-h-[380px] md:min-h-[540px]">
+      </div>
+
+      <!-- 오른쪽 상세 내용 및 댓글 -->
+      <div class="flex flex-col justify-between max-h-[55vh] md:max-h-[540px] bg-[#111114]">
+        <div class="p-4 border-b border-zinc-800/90 flex items-center justify-between pr-12">
+          <div class="flex items-center gap-2.5">
+            <img
+              src="profile1.png"
+              alt="권태하"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2327272a%22/><text x=%2250%25%22 y=%2254%25%22 fill=%22%23e4e4e7%22 font-family=%22sans-serif%22 font-size=%2224%22 text-anchor=%22middle%22>권</text></svg>';"
+              class="w-8 h-8 rounded-full object-cover grayscale border border-zinc-700"
+            />
+            <div>
+              <p class="text-sm font-semibold text-zinc-100 leading-none flex items-center gap-1">
+                kwon_taeha
+                <svg class="w-3.5 h-3.5 text-sky-400 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z"/>
+                </svg>
+              </p>
+              <p id="modal-location" class="text-[11px] text-zinc-400 mt-1">서울</p>
+            </div>
+          </div>
+          <span id="modal-date" class="text-[11px] text-zinc-500"></span>
+        </div>
+
+        <!-- 캡션 및 댓글 목록 -->
+        <div id="modal-scroll-area" class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-zinc-800 shrink-0 flex items-center justify-center text-[11px] font-semibold text-zinc-300 mt-0.5">
+              권
+            </div>
+            <p id="modal-caption" class="text-zinc-200 whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <div class="border-t border-zinc-800/70 pt-3">
+            <p class="text-[11px] font-medium text-zinc-400 mb-3">댓글 <span id="modal-comment-total">0</span>개</p>
+            <div id="modal-comments" class="space-y-3.5"></div>
+          </div>
+        </div>
+
+        <!-- 좋아요 및 댓글 작성 폼 -->
+        <div class="border-t border-zinc-800/90 p-3.5 bg-[#0e0e11] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <button
+              id="modal-like-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 text-zinc-200 hover:text-rose-400 transition cursor-pointer"
+            >
+              <i id="modal-like-icon" class="fa-regular fa-heart text-lg"></i>
+              <span id="modal-like-count" class="text-xs font-semibold">0</span>
+            </button>
+            <span class="text-[11px] text-zinc-500">OFFICIAL ARCHIVE</span>
+          </div>
+
+          <form id="comment-form" class="flex items-center gap-2">
+            <input
+              id="comment-input"
+              type="text"
+              placeholder="댓글 달기..."
+              class="flex-1 bg-zinc-900 border border-zinc-800 focus:border-purple-500/60 rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 outline-none"
+            />
+            <button
+              type="submit"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition cursor-pointer"
+            >
+              게시
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스토리 하이라이트 모달 -->
+  <div
+    id="story-modal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md bg-[#111114] border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl modal-animate">
+      <div class="p-3.5 border-b border-zinc-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="story-emoji" class="text-lg">🎬</span>
+          <div>
+            <p id="story-title" class="text-sm font-semibold text-zinc-100">FILM</p>
+            <p id="story-subtitle" class="text-[11px] text-zinc-400">ARCHIVE</p>
+          </div>
+        </div>
+        <button
+          id="close-story-modal"
+          type="button"
+          class="w-8 h-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="story-visual" class="rounded-xl overflow-hidden border border-zinc-800/80"></div>
+        <p id="story-note" class="text-sm text-zinc-200 leading-relaxed"></p>
+        <p id="story-meta" class="text-xs text-zinc-500"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-zinc-100 text-zinc-950 text-xs font-medium shadow-lg"
+  ></div>
+
+  <script>
+    // 스토리 하이라이트 4개 (FILM, IAN, NIGHT, AWARDS)
+    const HIGHLIGHTS = [
+      {
+        id: 'film',
+        title: 'FILM',
+        emoji: '🎬',
+        ring: 'taeha',
+        subtitle: '촬영 현장 및 필모그래피 아카이브',
+        note: '대사를 줄이고 시선을 남기는 작업. 카메라 앞에서 불필요한 감정을 덜어낼수록 인물은 더 선명해진다.',
+        meta: 'KWON TAE-HA · FILMOGRAPHY ARCHIVE',
+        svg: `
+          <svg viewBox="0 0 400 210" class="w-full h-44 block">
+            <rect width="400" height="210" fill="#0d0d11" />
+            <rect x="70" y="42" width="260" height="126" rx="8" fill="none" stroke="#3f3f46" stroke-width="1.2" />
+            <line x1="70" y1="68" x2="330" y2="68" stroke="#27272a" stroke-width="1" />
+            <line x1="70" y1="142" x2="330" y2="142" stroke="#27272a" stroke-width="1" />
+            <text x="200" y="103" text-anchor="middle" fill="#f4f4f5" font-size="14" font-weight="600" letter-spacing="4">FILM ARCHIVE</text>
+            <text x="200" y="123" text-anchor="middle" fill="#a1a1aa" font-size="10" letter-spacing="2">SCENE · TAKE · SILENCE</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ian',
+        title: 'IAN',
+        emoji: '🧸',
+        ring: 'warm',
+        subtitle: '다섯 살 아들 권이안',
+        note: '촬영장 대기실 구석에서 공룡 인형을 안고 조용히 기다리다 뒷좌석에 타면 금세 잠든다. 다섯 살짜리가 어른 눈치를 너무 빨리 읽는 것 같아 늘 마음이 쓰인다.',
+        meta: 'KWON YI-AN · 5 YEARS OLD',
+        svg: `
+          <svg viewBox="0 0 400 210" class="w-full h-44 block">
+            <rect width="400" height="210" fill="#12100e" />
+            <circle cx="200" cy="94" r="32" fill="#292218" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.4" />
+            <circle cx="175" cy="69" r="10" fill="#292218" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.4" />
+            <circle cx="225" cy="69" r="10" fill="#292218" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.4" />
+            <circle cx="190" cy="92" r="2.5" fill="#fbbf24" />
+            <circle cx="210" cy="92" r="2.5" fill="#fbbf24" />
+            <path d="M194 102 Q200 107 206 102" stroke="#f59e0b" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <text x="200" y="156" text-anchor="middle" fill="#d4d4d8" font-size="11" letter-spacing="2">IAN · 5Y</text>
+          </svg>
+        `
+      },
+      {
+        id: 'night',
+        title: 'NIGHT',
+        emoji: '🌙',
+        ring: 'taeha',
+        subtitle: '새벽 촬영 종료 후 귀갓길',
+        note: '조명이 꺼지고 짙은 틴팅 유리 너머로 강변 가로등이 스칠 때야 비로소 숨을 고른다. 말없이 흐르는 밤길이 가장 편하다.',
+        meta: 'LATE NIGHT · ESCORT ROUTE',
+        svg: `
+          <svg viewBox="0 0 400 210" class="w-full h-44 block">
+            <rect width="400" height="210" fill="#09090c" />
+            <line x1="0" y1="158" x2="400" y2="158" stroke="#27272a" stroke-width="1.5" />
+            <path d="M235 62 A34 34 0 1 0 268 106 A26 26 0 1 1 235 62 Z" fill="#a78bfa" opacity="0.75" />
+            <text x="200" y="185" text-anchor="middle" fill="#71717a" font-size="10" letter-spacing="2.5">02:40 AM · SILENT DRIVE</text>
+          </svg>
+        `
+      },
+      {
+        id: 'awards',
+        title: 'AWARDS',
+        emoji: '🏆',
+        ring: 'taeha',
+        subtitle: '청룡영화상 · 백상예술대상 수상 기록',
+        note: '트로피의 무게보다 현장에서 함께 버텨준 스태프와 동료들의 얼굴이 먼저 떠오른다. 늘 같은 자리에서 묵묵히 증명한다.',
+        meta: 'BLUE DRAGON · BAEKSANG ARTS AWARDS',
+        svg: `
+          <svg viewBox="0 0 400 210" class="w-full h-44 block">
+            <rect width="400" height="210" fill="#0e0e12" />
+            <circle cx="200" cy="102" r="56" fill="none" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="1.2" />
+            <text x="200" y="99" text-anchor="middle" fill="#f4f4f5" font-size="13" font-weight="600" letter-spacing="3">BEST ACTOR</text>
+            <text x="200" y="119" text-anchor="middle" fill="#71717a" font-size="10" letter-spacing="2">HONORS &amp; AWARDS</text>
+          </svg>
+        `
+      }
+    ];
+
+    // 게시물 6개 데이터 (post4.png ~ post9.png + 다수의 현실적인 댓글)
+    const POSTS = [
+      {
+        id: 1,
+        image: 'post4.png',
+        tag: 'ON SET · 02:30',
+        location: '파주 야간 촬영 세트장',
+        date: '2일 전',
+        likes: 284920,
+        caption: `새벽 두 시 반, 마지막 야외 테이크 종료.\n현장에선 말이 많지 않은 편이다. 해야 할 장면만 남기고 조용히 접는다.`,
+        comments: [
+          { author: 'manager_park', text: '선배님 오늘도 고생 많으셨습니다. 차량 대기 완료했습니다.', time: '2일 전' },
+          { author: 'director_han', text: '마지막 컷 눈빛 하나로 신 전체가 살았어. 푹 쉬어라.', time: '2일 전' },
+          { author: 'cinema_archive', text: '권태하 야간 씬 분위기는 진짜 대체 불가다… 차기작 너무 기대돼요.', time: '2일 전' },
+          { author: 'kwon_taeha', text: '이안이 깨지 않게 조용히 이동하자.', time: '2일 전', isOwner: true }
+        ]
+      },
+      {
+        id: 2,
+        image: 'post5.png',
+        tag: 'NIGHT DRIVE',
+        location: '강변북로 · 심야',
+        date: '4일 전',
+        likes: 318450,
+        caption: `카메라 불빛이 꺼진 뒤 가장 익숙한 시간.\n뒷좌석 창밖으로 지나가는 불빛을 보고 있으면 하루가 비로소 정리된다.`,
+        comments: [
+          { author: 'taeha_film_kr', text: '새벽 퇴근길 감성마저 영화 스틸컷 같네요 ㅠㅠ 건강 챙기면서 촬영하세요!', time: '4일 전' },
+          { author: 'actor_seojun', text: '형 오늘도 새벽 퇴근이십니까? 조심히 들어가십시오.', time: '4일 전' },
+          { author: 'night_walker04', text: '차 안 어두운 조명 아래 실루엣만 보이는데도 포스가 장난 아님', time: '3일 전' },
+          { author: 'kwon_taeha', text: '고맙다. 너도 촬영 무리하지 마.', time: '3일 전', isOwner: true }
+        ]
+      },
+      {
+        id: 3,
+        image: 'post6.png',
+        tag: 'IAN · 5Y',
+        location: '한남동 자택',
+        date: '1주 전',
+        likes: 429180,
+        caption: `아빠 촬영 늦게 끝나면 주려고 식탁 위에 올려둔 그림과 작은 공룡.\n다섯 살 손으로 꾹꾹 눌러 그린 선이 어떤 대본보다 무겁게 와닿는다.`,
+        comments: [
+          { author: 'yian_auntie', text: '세상에 이안이 5살인데 그림 실력도 야무지고 마음씨가 너무 예뻐요 🧸😭', time: '1주 전' },
+          { author: 'luv_kwonactor', text: '현장에선 세상 서늘한 톱배우인데 이안이 앞에선 무장해제되는 거 너무 뭉클함...', time: '1주 전' },
+          { author: 'stylist_jiyeon', text: '어제 대기실에서도 이안이가 아빠 언제 오냐고 조용히 기다리던데 ㅠㅠ', time: '1주 전' },
+          { author: 'daily_cine', text: '이안이 아빠 권태하 이 조합은 반칙이지 진짜', time: '6일 전' },
+          { author: 'kwon_taeha', text: '다들 예쁘게 봐주셔서 감사합니다.', time: '6일 전', isOwner: true }
+        ]
+      },
+      {
+        id: 4,
+        image: 'post7.png',
+        tag: 'SCRIPT',
+        location: '여의도 · 리딩실',
+        date: '2주 전',
+        likes: 256730,
+        caption: `대사보다 침묵이 긴 신이 있다.\n여백을 어떻게 견디느냐에 따라 인물의 깊이가 달라진다.`,
+        comments: [
+          { author: 'film_critic_lee', text: '권태하 배우의 침묵 연기에는 언제나 서사가 담겨 있습니다.', time: '2주 전' },
+          { author: 'studio_noir', text: '이번 대본 리딩 현장에서도 숨소리조차 안 들릴 정도였다고 들었습니다.', time: '2주 전' },
+          { author: 'minji_0912', text: '손끝이랑 대본에 그어진 밑줄만 봐도 얼마나 치열하게 준비하시는지 느껴져요', time: '2주 전' }
+        ]
+      },
+      {
+        id: 5,
+        image: 'post8.png',
+        images: ['post8.png', 'post8_2.png'],
+        tag: 'EDITORIAL',
+        location: '청담동 스튜디오',
+        date: '3주 전',
+        likes: 341900,
+        caption: `계절이 바뀔 때마다 짙은 코트부터 찾게 된다.\n군더더기 없이 정돈된 선이 가장 편하다.`,
+        comments: [
+          { author: 'style_choi', text: '역시 무채색 코트와 수트는 태하 형 독보적입니다. A컷 고르느라 혼났습니다.', time: '3주 전' },
+          { author: 'vogue_kr_guest', text: '카메라 셔터 누를 때마다 분위기가 압도적이었어요.', time: '3주 전' },
+          { author: 'kth_archive', text: '35세의 깊이가 그대로 묻어나는 화보... 눈빛이 너무 서늘하고 좋아요', time: '3주 전' },
+          { author: 'kwon_taeha', text: '수고 많았습니다.', time: '3주 전', isOwner: true }
+        ]
+      },
+      {
+        id: 6,
+        image: 'post9.png',
+        tag: 'AWARDS',
+        location: '청룡영화상 · ARCHIVE',
+        date: '1개월 전',
+        likes: 487620,
+        caption: `트로피의 무게보다 현장에서 함께 버텨준 사람들의 얼굴이 먼저 떠오른다.\n매 순간 묵묵히 제자리를 지키겠습니다.`,
+        comments: [
+          { author: 'blue_dragon_fan', text: '청룡 남우주연상 수상 진심으로 축하드립니다! 소감도 담백하고 묵직해서 여운이 길었어요.', time: '1개월 전' },
+          { author: 'director_han', text: '당연한 결과다. 축하한다 태하야.', time: '1개월 전' },
+          { author: 'actor_seojun', text: '선배님 진심으로 축하드립니다! 늘 존경합니다.', time: '1개월 전' },
+          { author: 'kwon_taeha', text: '과분한 자리입니다. 좋은 작품으로 보답하겠습니다.', time: '1개월 전', isOwner: true }
+        ]
+      }
+    ];
+
+    // 폴백 SVG 생성 함수
+    function getFallbackPostSvg(filename, tag) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#18181b"/>
+            <stop offset="100%" stop-color="#09090b"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <rect x="44" y="44" width="512" height="512" rx="16" fill="none" stroke="#27272a" stroke-width="2"/>
+        <text x="300" y="285" fill="#a1a1aa" font-family="sans-serif" font-size="22" font-weight="600" text-anchor="middle">${filename}</text>
+        <text x="300" y="320" fill="#52525b" font-family="sans-serif" font-size="14" letter-spacing="3" text-anchor="middle">${tag}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // 상태 변수
+    let isFollowed = false;
+    let activePostId = null;
+    let activeSlideIndex = 0;
+    const likedPosts = new Set();
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    // 하이라이트 렌더링
+    function renderHighlights() {
+      const row = document.getElementById('highlights-row');
+      row.innerHTML = HIGHLIGHTS.map(item => {
+        const ring = item.ring === 'warm' ? 'story-ring-warm' : 'story-ring-taeha';
+        return `
+          <button
+            type="button"
+            onclick="openStory('${item.id}')"
+            class="flex flex-col items-center gap-1.5 shrink-0 group cursor-pointer focus:outline-none"
+          >
+            <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-[2.5px] ${ring} group-hover:scale-105 transition-transform">
+              <div class="w-full h-full rounded-full bg-[#0b0b0d] flex items-center justify-center text-xl border border-zinc-900">
+                ${item.emoji}
+              </div>
+            </div>
+            <span class="text-xs font-medium tracking-wide text-zinc-300 group-hover:text-white transition">${item.title}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 3열 그리드 렌더링
+    function renderGrid() {
+      const grid = document.getElementById('posts-grid');
+      grid.innerHTML = POSTS.map(post => {
+        const liked = likedPosts.has(post.id);
+        const likeDisplay = (post.likes + (liked ? 1 : 0)).toLocaleString();
+        const fallback = getFallbackPostSvg(post.image, post.tag);
+        const isMulti = Array.isArray(post.images) && post.images.length > 1;
+        return `
+          <button
+            type="button"
+            onclick="openPost(${post.id})"
+            class="post-card relative aspect-square bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800/80 text-left group cursor-pointer focus:outline-none"
+          >
+            <img
+              src="${post.image}"
+              alt="${post.location}"
+              onerror="this.onerror=null; this.src='${fallback}';"
+              class="post-image w-full h-full object-cover transition-transform duration-300"
+            />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/65 backdrop-blur-xs text-[10px] font-medium text-zinc-300 border border-white/10">
+              ${post.tag}
+            </span>
+            ${isMulti ? `
+              <span title="여러 장의 사진" class="absolute top-2 right-2 w-6 h-6 rounded-md bg-black/60 backdrop-blur-xs flex items-center justify-center text-white drop-shadow">
+                <i class="fa-solid fa-clone text-[11px]"></i>
+              </span>
+            ` : ''}
+            <div class="post-overlay opacity-0 transition-opacity duration-200 absolute inset-0 bg-black/65 flex items-center justify-center gap-4 text-xs font-semibold text-white">
+              <span><i class="fa-solid fa-heart mr-1"></i>${likeDisplay}</span>
+              <span><i class="fa-solid fa-comment mr-1"></i>${post.comments.length}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 모달 이미지(단일 및 다중 슬라이드) 렌더링
+    function renderModalMedia(post) {
+      const wrap = document.getElementById('modal-image-wrap');
+      const mediaList = Array.isArray(post.images) && post.images.length > 0 ? post.images : [post.image];
+      const hasMultiple = mediaList.length > 1;
+
+      const slidesHtml = mediaList.map((imgSrc, idx) => {
+        const fallback = getFallbackPostSvg(imgSrc, `${post.tag} (${idx + 1}/${mediaList.length})`);
+        return `
+          <div class="w-full h-full shrink-0 flex items-center justify-center bg-black">
+            <img
+              src="${imgSrc}"
+              alt="${post.location} ${idx + 1}"
+              onerror="this.onerror=null; this.src='${fallback}';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="relative w-full h-full overflow-hidden select-none flex items-center justify-center">
+          <div
+            id="modal-carousel-track"
+            class="flex w-full h-full transition-transform duration-300 ease-out"
+            style="transform: translateX(-${activeSlideIndex * 100}%);"
+          >
+            ${slidesHtml}
+          </div>
+          ${hasMultiple ? `
+            <button
+              id="carousel-prev-btn"
+              type="button"
+              onclick="changeSlide(-1)"
+              aria-label="이전 사진"
+              class="${activeSlideIndex === 0 ? 'hidden' : 'flex'} absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black/85 text-white items-center justify-center border border-white/15 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button
+              id="carousel-next-btn"
+              type="button"
+              onclick="changeSlide(1)"
+              aria-label="다음 사진"
+              class="${activeSlideIndex === mediaList.length - 1 ? 'hidden' : 'flex'} absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black/85 text-white items-center justify-center border border-white/15 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-xs">
+              ${mediaList.map((_, idx) => `
+                <button
+                  type="button"
+                  onclick="goToSlide(${idx})"
+                  aria-label="${idx + 1}번째 사진"
+                  class="h-1.5 rounded-full transition-all cursor-pointer ${idx === activeSlideIndex ? 'w-3 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"
+                ></button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function changeSlide(delta) {
+      if (activePostId === null) return;
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post || !Array.isArray(post.images)) return;
+      const nextIndex = Math.max(0, Math.min(post.images.length - 1, activeSlideIndex + delta));
+      if (nextIndex !== activeSlideIndex) {
+        activeSlideIndex = nextIndex;
+        renderModalMedia(post);
+      }
+    }
+
+    function goToSlide(index) {
+      if (activePostId === null) return;
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post || !Array.isArray(post.images)) return;
+      if (index >= 0 && index < post.images.length) {
+        activeSlideIndex = index;
+        renderModalMedia(post);
+      }
+    }
+
+    // 게시물 상세 모달 열기
+    function openPost(id) {
+      const post = POSTS.find(p => p.id === id);
+      if (!post) return;
+      activePostId = id;
+      activeSlideIndex = 0;
+
+      renderModalMedia(post);
+      document.getElementById('modal-location').textContent = post.location;
+      document.getElementById('modal-date').textContent = post.date;
+      document.getElementById('modal-caption').textContent = post.caption;
+
+      updateLikeUI(post);
+      renderComments(post);
+
+      document.getElementById('post-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLikeUI(post) {
+      const liked = likedPosts.has(post.id);
+      const count = post.likes + (liked ? 1 : 0);
+      document.getElementById('modal-like-count').textContent = count.toLocaleString();
+      const icon = document.getElementById('modal-like-icon');
+      if (liked) {
+        icon.className = 'fa-solid fa-heart text-lg text-rose-500';
+      } else {
+        icon.className = 'fa-regular fa-heart text-lg';
+      }
+    }
+
+    function renderComments(post) {
+      document.getElementById('modal-comment-total').textContent = post.comments.length;
+      const container = document.getElementById('modal-comments');
+      container.innerHTML = post.comments.map(c => `
+        <div class="flex items-start gap-2.5 text-xs">
+          <div class="w-6 h-6 rounded-full ${c.isOwner ? 'bg-zinc-200 text-zinc-950 font-bold' : 'bg-zinc-800 text-zinc-300'} shrink-0 flex items-center justify-center text-[10px] mt-0.5">
+            ${c.isOwner ? '권' : c.author[0].toUpperCase()}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-semibold text-zinc-100">${c.author}</span>
+              ${c.isOwner ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300">작성자</span>' : ''}
+              <span class="text-[10px] text-zinc-500">${c.time}</span>
+            </div>
+            <p class="text-zinc-300 mt-0.5 leading-relaxed">${c.text}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function closePostModal() {
+      activePostId = null;
+      document.getElementById('post-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 스토리 모달 열기
+    function openStory(id) {
+      const item = HIGHLIGHTS.find(h => h.id === id);
+      if (!item) return;
+      document.getElementById('story-emoji').textContent = item.emoji;
+      document.getElementById('story-title').textContent = item.title;
+      document.getElementById('story-subtitle').textContent = item.subtitle;
+      document.getElementById('story-visual').innerHTML = item.svg;
+      document.getElementById('story-note').textContent = item.note;
+      document.getElementById('story-meta').textContent = item.meta;
+
+      document.getElementById('story-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStoryModal() {
+      document.getElementById('story-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 버튼 이벤트 바인딩
+    document.getElementById('follow-btn').addEventListener('click', () => {
+      isFollowed = !isFollowed;
+      const btn = document.getElementById('follow-btn');
+      if (isFollowed) {
+        btn.textContent = '팔로잉';
+        btn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-100 hover:bg-zinc-700 border border-zinc-700 transition cursor-pointer';
+        showToast('@kwon_taeha 계정을 팔로우했습니다.');
+      } else {
+        btn.textContent = '팔로우';
+        btn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-zinc-300 transition cursor-pointer';
+        showToast('팔로우를 취소했습니다.');
+      }
+    });
+
+    document.getElementById('message-btn').addEventListener('click', () => {
+      showToast('작품 및 비즈니스 문의는 소속사를 통해 주시기 바랍니다.');
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const temp = document.createElement('input');
+      temp.value = 'https://instagram.com/kwon_taeha';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('프로필 링크가 복사되었습니다.');
+    });
+
+    document.getElementById('close-post-modal').addEventListener('click', closePostModal);
+    document.getElementById('close-story-modal').addEventListener('click', closeStoryModal);
+
+    document.getElementById('modal-like-btn').addEventListener('click', () => {
+      if (activePostId === null) return;
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post) return;
+      if (likedPosts.has(activePostId)) {
+        likedPosts.delete(activePostId);
+      } else {
+        likedPosts.add(activePostId);
+      }
+      updateLikeUI(post);
+      renderGrid();
+    });
+
+    document.getElementById('comment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (activePostId === null) return;
+      const input = document.getElementById('comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const post = POSTS.find(p => p.id === activePostId);
+      if (!post) return;
+
+      post.comments.push({
+        author: 'blind_moment_vip',
+        text,
+        time: '방금 전'
+      });
+      input.value = '';
+      renderComments(post);
+      renderGrid();
+      const scrollArea = document.getElementById('modal-scroll-area');
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    });
+
+    ['post-modal', 'story-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          document.getElementById(id).classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    renderHighlights();
+    renderGrid();
+  </script>
+</body>
+</html>
