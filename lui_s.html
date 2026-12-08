@@ -31,7 +31,13 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-
+    /* 이미지 길게 누르기 & 드래그 방지 */
+    img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: auto;
+    }
     body {
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 26%, #FFFDF7 100%);
